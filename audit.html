@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matthew Hussey - Strategic Performance Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #162642 0%, #1a2d4f 100%);
+            color: white;
+            line-height: 1.5;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            page-break-after: always;
+        }
+        
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            height: 60px;
+        }
+        
+        .slide-number {
+            background: #cc5b27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .main-title {
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #cc5b27, #ff7c4c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.4em;
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #cc5b27;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #cc5b27;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #cc5b27;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #cc5b27, #ff7c4c);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .three-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .performance-table {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .performance-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .performance-table th {
+            background: #cc5b27;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 13px;
+            text-align: left;
+        }
+        
+        .performance-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+        }
+        
+        .performance-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .winner { background: rgba(76, 175, 80, 0.3); }
+        .neutral { background: rgba(255, 193, 7, 0.3); }
+        .loser { background: rgba(244, 67, 54, 0.3); }
+        
+        .bullet-points {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .bullet-points li {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .bullet-points li:before {
+            content: "▶";
+            color: #cc5b27;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .alert-box {
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid #F44336;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .success-box {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .warning-box {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid #FFC107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .roadmap-phase {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #cc5b27;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .roadmap-phase h4 {
+            color: #cc5b27;
+            margin-bottom: 10px;
+        }
+
+        @media print {
+            .slide { page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">01</div>
+        </div>
+        <div class="main-title">Matthew Hussey Meta Ads</div>
+        <div class="subtitle">Strategic Performance Analysis & 90-Day Growth Plan</div>
+        
+        <div class="highlight-box">
+            <h3>Account Performance: Strong Foundation with Scaling Opportunity</h3>
+            <p>Current Performance: 1.65x Blended ROAS • $68.25 CPA • $112.86 AOV • Ready for Optimization</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">$98,283</span>
+                <div class="stat-label">Total Ad Spend</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">1,440</span>
+                <div class="stat-label">Total Purchases</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">1.65x</span>
+                <div class="stat-label">Blended ROAS</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">$162,523</span>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+        
+        <div class="two-column">
+            <div class="success-box">
+                <h4 style="color: #4CAF50; margin-bottom: 10px;">✓ Key Strengths</h4>
+                <ul class="bullet-points">
+                    <li>Value Optimization campaign at 2.27x ROAS</li>
+                    <li>Top ads achieving 3.6x+ ROAS</li>
+                    <li>Healthy AOV of $112.86</li>
+                    <li>Strong creative performance in winners</li>
+                </ul>
+            </div>
+            <div class="alert-box">
+                <h4 style="color: #F44336; margin-bottom: 10px;">⚠ Critical Issues</h4>
+                <ul class="bullet-points">
+                    <li>Overall ROAS below 1.7x target (at 1.65x)</li>
+                    <li>CPA efficiency needs improvement ($68.25)</li>
+                    <li>Low CTR at 1.66% across account</li>
+                    <li>Budget allocation inefficiencies</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Executive Summary -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">02</div>
+        </div>
+        <div class="section-title">Executive Summary: Data Diagnostics</div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Current Performance</th>
+                    <th>Target/Benchmark</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td><strong>Blended ROAS</strong></td>
+                    <td>1.65x</td>
+                    <td>1.70x (Overall) / 1.30x (Hyros)</td>
+                    <td style="color: #FFC107;">⚠ Near Target</td>
+                </tr>
+                <tr>
+                    <td><strong>Average CPA</strong></td>
+                    <td>$68.25</td>
+                    <td>&lt; $60.00 (Optimal)</td>
+                    <td style="color: #F44336;">✗ Needs Optimization</td>
+                </tr>
+                <tr>
+                    <td><strong>CTR</strong></td>
+                    <td>1.66%</td>
+                    <td>&gt; 2.50% (Target)</td>
+                    <td style="color: #F44336;">✗ Below Target</td>
+                </tr>
+                <tr>
+                    <td><strong>CPC</strong></td>
+                    <td>$0.53</td>
+                    <td>&lt; $0.60 (Benchmark)</td>
+                    <td style="color: #4CAF50;">✓ Good</td>
+                </tr>
+                <tr>
+                    <td><strong>AOV</strong></td>
+                    <td>$112.86</td>
+                    <td>&gt; $100 (Target)</td>
+                    <td style="color: #4CAF50;">✓ Strong</td>
+                </tr>
+                <tr>
+                    <td><strong>Daily Spend</strong></td>
+                    <td>~$3,200</td>
+                    <td>$3,200 (Current Target)</td>
+                    <td style="color: #4CAF50;">✓ On Target</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="warning-box">
+            <h4 style="color: #FFC107; margin-bottom: 15px;">Tracking & Attribution Notes</h4>
+            <p><strong>Key Finding:</strong> Recent handover notes indicate Hyros UTM tracking issues were identified and corrected. Discrepancy between Meta-reported ROAS (1.65x) and Hyros last-click attribution (1.30x-2.37x range) suggests multi-touch attribution complexity.</p>
+            <ul class="bullet-points">
+                <li>Recent fix: Added fbc_id and h_ad_id parameters to all ad UTMs</li>
+                <li>Week-to-date snapshot showed 2.37x ROAS on Hyros with MTD BAU at 1.86x</li>
+                <li>Recommend treating Hyros as source of truth for optimization decisions</li>
+                <li>Meta attribution likely showing over-attribution in some campaigns</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Revenue Opportunity Analysis</h3>
+            <p><strong>Current: $162,523 Revenue | Projected 90-Day: $285,000+ Revenue</strong><br>
+            By optimizing campaign structure and scaling winners, we can achieve 1.95x+ blended ROAS and reduce CPA to $55</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: Campaign Performance Analysis -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">03</div>
+        </div>
+        <div class="section-title">Campaign Performance Breakdown</div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Campaign</th>
+                    <th>Type</th>
+                    <th>Spend</th>
+                    <th>Purchases</th>
+                    <th>ROAS</th>
+                    <th>CPA</th>
+                    <th>Status</th>
+                </tr>
+                <tr class="winner">
+                    <td><strong>Priority-ASC-Purchase-Value Optimisation</strong></td>
+                    <td>ASC</td>
+                    <td>$18,199</td>
+                    <td>186</td>
+                    <td style="color: #4CAF50;"><strong>2.27x</strong></td>
+                    <td>$97.85</td>
+                    <td style="color: #4CAF50;"><strong>✓ SCALE WINNER</strong></td>
+                </tr>
+                <tr class="neutral">
+                    <td><strong>Manual Purchase Campaign</strong></td>
+                    <td>Manual</td>
+                    <td>$40,132</td>
+                    <td>473</td>
+                    <td>1.61x</td>
+                    <td>$84.85</td>
+                    <td style="color: #FFC107;">~ Near Target - Optimize</td>
+                </tr>
+                <tr class="neutral">
+                    <td><strong>Priority-ASC-Purchase-Main</strong></td>
+                    <td>ASC</td>
+                    <td>$30,628</td>
+                    <td>268</td>
+                    <td>1.55x</td>
+                    <td>$114.28</td>
+                    <td style="color: #FFC107;">~ Near Target - Optimize</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>Advantage-Purchase-Ebook</strong></td>
+                    <td>Advantage+</td>
+                    <td>$8,988</td>
+                    <td>509</td>
+                    <td style="color: #F44336;">1.03x</td>
+                    <td>$17.66</td>
+                    <td style="color: #F44336;"><strong>✗ PAUSE/REBUILD</strong></td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>MH Retreat LLR Retargeting</strong></td>
+                    <td>Retreat</td>
+                    <td>$335</td>
+                    <td>4</td>
+                    <td style="color: #F44336;">0.46x</td>
+                    <td>$83.84</td>
+                    <td style="color: #F44336;"><strong>✗ PAUSED</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="two-column">
+            <div class="success-box">
+                <h4 style="color: #4CAF50; margin-bottom: 10px;">Campaign Insights: Winners</h4>
+                <p><strong>Value Optimisation ASC Campaign</strong></p>
+                <ul class="bullet-points">
+                    <li>Best ROAS at 2.27x (34% above target)</li>
+                    <li>CTR of 6.14% (2.7x account average)</li>
+                    <li>Only 18.5% of total spend - massive scale opportunity</li>
+                    <li>Strong creative performance across DWR & CTC funnels</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Recommendation:</strong> Reallocate 40-50% of total budget to this campaign. Expected impact: +$45K monthly revenue.</p>
+            </div>
+            <div class="alert-box">
+                <h4 style="color: #F44336; margin-bottom: 10px;">Campaign Insights: Losers</h4>
+                <p><strong>Advantage+ Ebook Campaign</strong></p>
+                <ul class="bullet-points">
+                    <li>1.03x ROAS means losing money on every sale</li>
+                    <li>Low AOV product ($17.66 CPA on $18 ebook)</li>
+                    <li>High volume (509 purchases) but unprofitable</li>
+                    <li>Consuming 9.1% of budget with negative returns</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Action Required:</strong> Pause immediately. Redirect $9K monthly spend to proven winners. Build proper upsell flow or increase front-end price.</p>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Budget Allocation Problem</h3>
+            <p><strong>Issue:</strong> Best performing campaign (2.27x ROAS) gets only 18.5% of budget while underperforming campaigns consume 50%+<br>
+            <strong>Solution:</strong> Shift 60% of budget to Value Optimization + Manual campaigns for immediate ROAS improvement</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Creative Performance Analysis -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">04</div>
+        </div>
+        <div class="section-title">Creative Performance: Winners & Losers</div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Top Performing Ads</th>
+                    <th>Audience</th>
+                    <th>Spend</th>
+                    <th>ROAS</th>
+                    <th>CPA</th>
+                    <th>CTR</th>
+                </tr>
+                <tr class="winner">
+                    <td><strong>'Higher-Standards' (Interest)</strong></td>
+                    <td>MH Interest</td>
+                    <td>$746</td>
+                    <td style="color: #4CAF50;"><strong>3.69x</strong></td>
+                    <td>$27.64</td>
+                    <td>5.67%</td>
+                </tr>
+                <tr class="winner">
+                    <td><strong>Snail&Racecar-Banner (ASC Reels)</strong></td>
+                    <td>ASC</td>
+                    <td>$105</td>
+                    <td style="color: #4CAF50;"><strong>3.68x</strong></td>
+                    <td>$52.40</td>
+                    <td>3.44%</td>
+                </tr>
+                <tr class="winner">
+                    <td><strong>'Ready-To-Commit-Article' (Interest)</strong></td>
+                    <td>MH Interest</td>
+                    <td>$250</td>
+                    <td style="color: #4CAF50;"><strong>3.61x</strong></td>
+                    <td>$83.36</td>
+                    <td>2.19%</td>
+                </tr>
+                <tr class="winner">
+                    <td><strong>'Capybara-V2' (Value ASC)</strong></td>
+                    <td>Value ASC</td>
+                    <td>$802</td>
+                    <td style="color: #4CAF50;"><strong>3.29x</strong></td>
+                    <td>$57.29</td>
+                    <td>9.80%</td>
+                </tr>
+                <tr class="winner">
+                    <td><strong>'How-To-Get-Them-To-Commit' (Tier 2)</strong></td>
+                    <td>Worldwide Tier 2</td>
+                    <td>$2,144</td>
+                    <td style="color: #4CAF50;"><strong>2.87x</strong></td>
+                    <td>$59.57</td>
+                    <td>2.57%</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Underperforming Ads (Pause/Rebuild)</th>
+                    <th>Audience</th>
+                    <th>Spend</th>
+                    <th>ROAS</th>
+                    <th>CPA</th>
+                    <th>Issue</th>
+                </tr>
+                <tr class="loser">
+                    <td><strong>'Dont_Chase' (Tier 2 Worldwide)</strong></td>
+                    <td>Tier 2 Cold</td>
+                    <td>$3,925</td>
+                    <td style="color: #F44336;">0.98x</td>
+                    <td>$93.46</td>
+                    <td>Losing money</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>Ebook-Duh (Advantage+)</strong></td>
+                    <td>Advantage+</td>
+                    <td>$7,226</td>
+                    <td style="color: #F44336;">0.91x</td>
+                    <td>$18.48</td>
+                    <td>Low AOV product</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>'Higher-Standards' (Tier 2)</strong></td>
+                    <td>Tier 2 Cold</td>
+                    <td>$1,587</td>
+                    <td style="color: #F44336;">0.77x</td>
+                    <td>$72.14</td>
+                    <td>Wrong audience</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="two-column">
+            <div class="success-box">
+                <h4 style="color: #4CAF50; margin-bottom: 10px;">Creative Winning Patterns</h4>
+                <ul class="bullet-points">
+                    <li><strong>Hook Angles:</strong> "Higher Standards," "Ready to Commit," "How to Get Them to Commit" themes resonate strongly</li>
+                    <li><strong>Format:</strong> Reels format with banner overlays performing exceptionally (9.8% CTR)</li>
+                    <li><strong>Audience Fit:</strong> Matthew Hussey interest audiences + LALs outperform broad</li>
+                    <li><strong>Messaging:</strong> Direct, actionable commitment-focused content wins</li>
+                    <li><strong>Visual Style:</strong> Clean, text-overlay creative (Capybara, Snail&Racecar) shows strong engagement</li>
+                </ul>
+            </div>
+            <div class="warning-box">
+                <h4 style="color: #FFC107; margin-bottom: 10px;">Creative Gaps & Opportunities</h4>
+                <ul class="bullet-points">
+                    <li><strong>Limited Creative Diversity:</strong> Only 38 active ads across all campaigns - need 60-80 for optimal testing</li>
+                    <li><strong>Tier 2 Geo Underperformance:</strong> Lower-tier geographies showing weak ROAS - consider geo-specific creative or pause</li>
+                    <li><strong>Ebook Creative:</strong> Low-value offer needs better positioning or removal from front-end</li>
+                    <li><strong>Retargeting Creative:</strong> Limited retargeting creative variety - refresh needed</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Audience & Funnel Analysis -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">05</div>
+        </div>
+        <div class="section-title">Audience & Funnel Performance Analysis</div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Adset/Audience</th>
+                    <th>Type</th>
+                    <th>Spend</th>
+                    <th>Purchases</th>
+                    <th>ROAS</th>
+                    <th>CPA</th>
+                    <th>Assessment</th>
+                </tr>
+                <tr class="winner">
+                    <td><strong>Priority-Value ASC (DWR&CTC)</strong></td>
+                    <td>ASC Multi-Funnel</td>
+                    <td>$18,199</td>
+                    <td>186</td>
+                    <td style="color: #4CAF50;">2.27x</td>
+                    <td>$97.85</td>
+                    <td style="color: #4CAF50;"><strong>✓ TOP PERFORMER</strong></td>
+                </tr>
+                <tr class="winner">
+                    <td><strong>Prospecting Interest MH Author</strong></td>
+                    <td>Cold Interest</td>
+                    <td>$6,852</td>
+                    <td>105</td>
+                    <td style="color: #4CAF50;">1.80x</td>
+                    <td>$65.26</td>
+                    <td style="color: #4CAF50;">✓ Strong Cold Audience</td>
+                </tr>
+                <tr class="neutral">
+                    <td><strong>Retargeting Site/Socials/Email</strong></td>
+                    <td>Warm Retargeting</td>
+                    <td>$21,162</td>
+                    <td>210</td>
+                    <td>1.63x</td>
+                    <td>$100.77</td>
+                    <td style="color: #FFC107;">~ Needs CPA Optimization</td>
+                </tr>
+                <tr class="neutral">
+                    <td><strong>Priority ASC (DWR Only)</strong></td>
+                    <td>ASC Single Funnel</td>
+                    <td>$30,628</td>
+                    <td>268</td>
+                    <td>1.55x</td>
+                    <td>$114.28</td>
+                    <td style="color: #FFC107;">~ High CPA - Optimize</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>Prospecting Tier 2 Worldwide</strong></td>
+                    <td>Cold Broad Geo</td>
+                    <td>$12,119</td>
+                    <td>158</td>
+                    <td style="color: #F44336;">1.46x</td>
+                    <td>$76.70</td>
+                    <td style="color: #F44336;">✗ Below Target - Review Geos</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>Advantage+ Ebook</strong></td>
+                    <td>Advantage+ Low AOV</td>
+                    <td>$8,988</td>
+                    <td>509</td>
+                    <td style="color: #F44336;">1.03x</td>
+                    <td>$17.66</td>
+                    <td style="color: #F44336;"><strong>✗ PAUSE IMMEDIATELY</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Funnel Analysis: DWR vs CTC Performance</h3>
+            <p><strong>Key Finding:</strong> Multi-funnel ASC campaigns (targeting both DWR & CTC) outperform single-funnel campaigns<br>
+            DWR+CTC Combined: 2.27x ROAS | DWR Only: 1.55x ROAS | <strong>Recommendation:</strong> Consolidate into multi-funnel approach</p>
+        </div>
+
+        <div class="two-column">
+            <div class="success-box">
+                <h4 style="color: #4CAF50; margin-bottom: 10px;">Audience Insights</h4>
+                <p><strong>What's Working:</strong></p>
+                <ul class="bullet-points">
+                    <li><strong>ASC Advantage Shopping:</strong> Learning phase complete, delivering 2.27x ROAS with broad targeting</li>
+                    <li><strong>MH Interest Audiences:</strong> People interested in Matthew Hussey as author show 1.80x ROAS</li>
+                    <li><strong>Multi-Funnel Approach:</strong> Allowing Meta to optimize across both DWR & CTC funnels improves performance</li>
+                    <li><strong>Retargeting Base:</strong> Site visitors, social engagers, email list providing 210 purchases at 1.63x</li>
+                </ul>
+            </div>
+            <div class="alert-box">
+                <h4 style="color: #F44336; margin-bottom: 10px;">Audience Issues</h4>
+                <p><strong>What's Not Working:</strong></p>
+                <ul class="bullet-points">
+                    <li><strong>Tier 2 Geographies:</strong> Lower-value countries dragging down overall ROAS - consider geo exclusions</li>
+                    <li><strong>Retargeting CPA:</strong> $100.77 is too high - audience may be over-exposed or creative fatigued</li>
+                    <li><strong>Broad Advantage+ on Ebooks:</strong> Low-value offer shouldn't be in cold prospecting</li>
+                    <li><strong>Single-Funnel Focus:</strong> Restricting to DWR-only increases CPA by 16.8%</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Key Issues & Root Causes -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">06</div>
+        </div>
+        <div class="section-title">Critical Issues & Root Cause Analysis</div>
+        
+        <div class="alert-box">
+            <h4 style="color: #F44336; margin-bottom: 15px;">Issue #1: Below-Target ROAS (1.65x vs 1.70x Target)</h4>
+            <p><strong>Root Causes:</strong></p>
+            <ul class="bullet-points">
+                <li><strong>Budget Misallocation:</strong> Top performer (2.27x ROAS) receives only 18.5% of budget while underperformers get 50%+</li>
+                <li><strong>Unprofitable Ebook Campaign:</strong> $9K/month wasted on 1.03x ROAS Advantage+ campaign</li>
+                <li><strong>High CPA on Retargeting:</strong> Warm audience at $100.77 CPA (should be &lt;$70)</li>
+                <li><strong>Tier 2 Geo Drag:</strong> Lower-tier countries pulling down blended metrics</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Financial Impact:</strong> $12,000+ monthly revenue loss from inefficient budget allocation</p>
+        </div>
+
+        <div class="alert-box">
+            <h4 style="color: #F44336; margin-bottom: 15px;">Issue #2: Low CTR (1.66% vs 2.5% Target)</h4>
+            <p><strong>Root Causes:</strong></p>
+            <ul class="bullet-points">
+                <li><strong>Creative Fatigue:</strong> Limited creative diversity (38 ads) leads to audience saturation</li>
+                <li><strong>Poor Ad Relevance:</strong> Broad targeting in Manual campaign (40% of spend) shows 1.31% CTR</li>
+                <li><strong>Weak Hooks:</strong> Many ads failing to stop scroll effectively</li>
+                <li><strong>Format Mismatch:</strong> Static image ads underperforming vs Reels format</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Financial Impact:</strong> Lower CTR = higher CPM and CPC, directly inflating CPA by ~15-20%</p>
+        </div>
+
+        <div class="warning-box">
+            <h4 style="color: #FFC107; margin-bottom: 15px;">Issue #3: Retargeting Inefficiency</h4>
+            <p><strong>Root Causes:</strong></p>
+            <ul class="bullet-points">
+                <li><strong>Over-Frequency:</strong> Retargeting audience seeing same ads too often (avg frequency 2.52)</li>
+                <li><strong>Limited Creative Rotation:</strong> Need 10-15 retargeting creatives, currently have ~5 active</li>
+                <li><strong>No Segmentation:</strong> Treating all warm traffic the same (site visitors = email openers = social engagers)</li>
+                <li><strong>CPA at $100.77:</strong> Should be 30-40% lower for warm audiences</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Opportunity:</strong> Fixing retargeting alone could generate +50 purchases/month at lower CPA</p>
+        </div>
+
+        <div class="warning-box">
+            <h4 style="color: #FFC107; margin-bottom: 15px;">Issue #4: Campaign Structure Complexity</h4>
+            <p><strong>Root Causes:</strong></p>
+            <ul class="bullet-points">
+                <li><strong>Competing Campaigns:</strong> 3 BAU campaigns (Value Opt, ASC Main, Manual) targeting same audiences</li>
+                <li><strong>Single-Funnel Waste:</strong> ASC Main campaign restricted to DWR-only vs Value Opt hitting both funnels</li>
+                <li><strong>Launch Campaign Overlap:</strong> LLR and Retreat campaigns created during handover period still impacting data</li>
+                <li><strong>Learning Phase Issues:</strong> Multiple campaigns prevent any single campaign from fully optimizing</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Solution:</strong> Consolidate into 2 primary campaigns + 1 retargeting campaign for cleaner data</p>
+        </div>
+    </div>
+
+    <!-- Slide 7: 90-Day Growth Roadmap - Month 1 -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">07</div>
+        </div>
+        <div class="section-title">90-Day Growth Roadmap: Month 1 Foundation</div>
+        
+        <div class="highlight-box">
+            <h3>Month 1 Objectives: Stabilize & Optimize Core Performance</h3>
+            <p><strong>Target ROAS: 1.80x | Target CPA: $62 | Target Spend: $96,000</strong></p>
+        </div>
+
+        <div class="roadmap-phase">
+            <h4>Week 1-2: Immediate Actions (Days 1-14)</h4>
+            <ul class="bullet-points">
+                <li><strong>Day 1:</strong> Pause Advantage+ Ebook campaign immediately (-$9K monthly waste)</li>
+                <li><strong>Day 1:</strong> Pause MH Retreat campaign (already at 0.46x ROAS)</li>
+                <li><strong>Day 2-3:</strong> Reallocate $9K to Value Optimization ASC campaign (proven 2.27x ROAS winner)</li>
+                <li><strong>Day 4-7:</strong> Refresh all retargeting creative with 8 new variations to combat fatigue</li>
+                <li><strong>Week 2:</strong> Launch 15 new cold prospecting ads based on winning patterns (Higher Standards, Commitment themes)</li>
+                <li><strong>Week 2:</strong> Implement geo exclusions on Tier 2 campaign (remove bottom 10 countries by ROAS)</li>
+            </ul>
+            <p style="margin-top: 10px;"><strong>Expected Impact:</strong> +0.12x ROAS improvement, -$8 CPA reduction</p>
+        </div>
+
+        <div class="roadmap-phase">
+            <h4>Week 3-4: Structure Optimization (Days 15-30)</h4>
+            <ul class="bullet-points">
+                <li><strong>Week 3:</strong> Consolidate ASC campaigns - merge ASC Main into Value Optimization for unified learning</li>
+                <li><strong>Week 3:</strong> Segment retargeting into 3 tiers: Site Visitors (7-day), Engagers (14-day), Email List (30-day)</li>
+                <li><strong>Week 4:</strong> Launch dedicated CBO campaign for top 10 winning ads with $20K daily budget</li>
+                <li><strong>Week 4:</strong> Implement dynamic creative testing (DCT) with 5 hook variations × 3 body variations</li>
+                <li><strong>Week 4:</strong> Set up automated rules: Pause ads below 1.2x ROAS after $500 spend</li>
+            </ul>
+            <p style="margin-top: 10px;"><strong>Expected Impact:</strong> Campaign consolidation reduces learning phase conflicts, improves efficiency</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="border-color: #4CAF50;">
+                <span class="stat-number" style="color: #4CAF50;">1.80x</span>
+                <div class="stat-label">Target ROAS Month 1</div>
+            </div>
+            <div class="stat-card" style="border-color: #2196F3;">
+                <span class="stat-number" style="color: #2196F3;">$62</span>
+                <div class="stat-label">Target CPA Month 1</div>
+            </div>
+            <div class="stat-card" style="border-color: #FF9800;">
+                <span class="stat-number" style="color: #FF9800;">$96K</span>
+                <div class="stat-label">Month 1 Spend</div>
+            </div>
+            <div class="stat-card" style="border-color: #9C27B0;">
+                <span class="stat-number" style="color: #9C27B0;">$173K</span>
+                <div class="stat-label">Projected Revenue</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: 90-Day Growth Roadmap - Month 2 & 3 -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">08</div>
+        </div>
+        <div class="section-title">90-Day Growth Roadmap: Month 2 & 3 Scaling</div>
+        
+        <div class="roadmap-phase">
+            <h4>Month 2: Scale Validated Winners (Days 31-60)</h4>
+            <ul class="bullet-points">
+                <li><strong>Week 5-6:</strong> Increase Value Optimization ASC budget from $20K to $35K (75% increase)</li>
+                <li><strong>Week 5-6:</strong> Launch lookalike audiences from top 10% of purchasers (by LTV)</li>
+                <li><strong>Week 6:</strong> Expand winning creative themes with 20 new ads (commitment, standards, relationship advice)</li>
+                <li><strong>Week 7:</strong> Test Reels-first strategy across all campaigns (format proven at 9.8% CTR)</li>
+                <li><strong>Week 7-8:</strong> Implement conversion rate optimization (CRO) on landing pages to support higher volume</li>
+                <li><strong>Week 8:</strong> Launch re-engagement campaign for past customers (LTV expansion)</li>
+            </ul>
+            <p style="margin-top: 10px;"><strong>Target Month 2:</strong> 1.90x ROAS | $58 CPA | $105K Spend | $200K Revenue</p>
+        </div>
+
+        <div class="roadmap-phase">
+            <h4>Month 3: Peak Performance & Optimization (Days 61-90)</h4>
+            <ul class="bullet-points">
+                <li><strong>Week 9-10:</strong> Full account spend at $3,500/day (~$105K/month) across optimized structure</li>
+                <li><strong>Week 9-10:</strong> Launch seasonal campaigns for any Q4 promotions (if applicable)</li>
+                <li><strong>Week 11:</strong> Implement predictive budget allocation AI tool for real-time optimization</li>
+                <li><strong>Week 11:</strong> Test new customer acquisition channels (YouTube Ads, TikTok Ads) with 10% of budget</li>
+                <li><strong>Week 12:</strong> Complete comprehensive A/B testing on all landing pages</li>
+                <li><strong>Week 12:</strong> Build automated reporting dashboard for real-time ROAS tracking (Hyros integration)</li>
+            </ul>
+            <p style="margin-top: 10px;"><strong>Target Month 3:</strong> 1.95x ROAS | $55 CPA | $105K Spend | $205K Revenue</p>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Current Baseline</th>
+                    <th>Month 1 Target</th>
+                    <th>Month 2 Target</th>
+                    <th>Month 3 Target</th>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Spend</strong></td>
+                    <td>$98,283</td>
+                    <td>$96,000</td>
+                    <td>$105,000</td>
+                    <td>$105,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Blended ROAS</strong></td>
+                    <td>1.65x</td>
+                    <td style="color: #FFC107;">1.80x</td>
+                    <td style="color: #4CAF50;">1.90x</td>
+                    <td style="color: #4CAF50;">1.95x</td>
+                </tr>
+                <tr>
+                    <td><strong>Average CPA</strong></td>
+                    <td>$68.25</td>
+                    <td>$62.00</td>
+                    <td>$58.00</td>
+                    <td>$55.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Purchases</strong></td>
+                    <td>1,440</td>
+                    <td>1,548</td>
+                    <td>1,810</td>
+                    <td>1,909</td>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Revenue</strong></td>
+                    <td>$162,523</td>
+                    <td>$172,800</td>
+                    <td>$199,500</td>
+                    <td>$204,750</td>
+                </tr>
+                <tr style="background: rgba(76, 175, 80, 0.2);">
+                    <td><strong>Profit Margin (35%)</strong></td>
+                    <td>$56,883</td>
+                    <td>$60,480</td>
+                    <td>$69,825</td>
+                    <td>$71,663</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <h3>90-Day Impact Summary</h3>
+            <p><strong>Baseline → Month 3:</strong> +18% ROAS improvement | -19% CPA reduction | +32% purchase volume<br>
+            <strong>Revenue Lift:</strong> $162K → $205K (+$42K monthly, +26%)<br>
+            <strong>Profit Lift:</strong> $57K → $72K (+$15K monthly, +26%)</p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Budget Reallocation Strategy -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">09</div>
+        </div>
+        <div class="section-title">Optimal Budget Reallocation Strategy</div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Campaign</th>
+                    <th>Current Spend</th>
+                    <th>Current %</th>
+                    <th>New Allocation</th>
+                    <th>New %</th>
+                    <th>Change</th>
+                </tr>
+                <tr class="winner">
+                    <td><strong>Value Optimization ASC</strong></td>
+                    <td>$18,199</td>
+                    <td>18.5%</td>
+                    <td style="color: #4CAF50;"><strong>$48,000</strong></td>
+                    <td style="color: #4CAF50;"><strong>50%</strong></td>
+                    <td style="color: #4CAF50;">+$29,801 (+164%)</td>
+                </tr>
+                <tr class="neutral">
+                    <td><strong>Manual Purchase (Optimized)</strong></td>
+                    <td>$40,132</td>
+                    <td>40.8%</td>
+                    <td>$28,800</td>
+                    <td>30%</td>
+                    <td style="color: #FFC107;">-$11,332 (-28%)</td>
+                </tr>
+                <tr class="winner">
+                    <td><strong>Retargeting (Refreshed)</strong></td>
+                    <td>$21,162</td>
+                    <td>21.5%</td>
+                    <td>$14,400</td>
+                    <td>15%</td>
+                    <td>-$6,762 (-32%)</td>
+                </tr>
+                <tr class="neutral">
+                    <td><strong>Testing & Experimentation</strong></td>
+                    <td>$0</td>
+                    <td>0%</td>
+                    <td>$4,800</td>
+                    <td>5%</td>
+                    <td style="color: #4CAF50;">+$4,800 (New)</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>ASC Main (Consolidate into Value Opt)</strong></td>
+                    <td>$30,628</td>
+                    <td>31.2%</td>
+                    <td style="color: #F44336;"><strong>$0</strong></td>
+                    <td style="color: #F44336;"><strong>0%</strong></td>
+                    <td style="color: #F44336;">-$30,628 (PAUSE)</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>Advantage+ Ebook</strong></td>
+                    <td>$8,988</td>
+                    <td>9.1%</td>
+                    <td style="color: #F44336;"><strong>$0</strong></td>
+                    <td style="color: #F44336;"><strong>0%</strong></td>
+                    <td style="color: #F44336;">-$8,988 (PAUSE)</td>
+                </tr>
+                <tr class="loser">
+                    <td><strong>MH Retreat/LLR</strong></td>
+                    <td>$335</td>
+                    <td>0.3%</td>
+                    <td style="color: #F44336;"><strong>$0</strong></td>
+                    <td style="color: #F44336;"><strong>0%</strong></td>
+                    <td style="color: #F44336;">-$335 (PAUSE)</td>
+                </tr>
+                <tr style="background: rgba(204, 91, 39, 0.3);">
+                    <td><strong>TOTAL</strong></td>
+                    <td><strong>$98,283</strong></td>
+                    <td><strong>100%</strong></td>
+                    <td><strong>$96,000</strong></td>
+                    <td><strong>100%</strong></td>
+                    <td><strong>-$2,283</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="two-column">
+            <div class="success-box">
+                <h4 style="color: #4CAF50; margin-bottom: 10px;">Why This Works: The Math</h4>
+                <p><strong>Value Optimization ASC Scale:</strong></p>
+                <ul class="bullet-points">
+                    <li>Currently: $18K spend at 2.27x ROAS = $41K revenue</li>
+                    <li>Scaled to: $48K spend at 2.27x ROAS = $109K revenue</li>
+                    <li>Revenue Lift: +$68K from one campaign alone</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Eliminating Losers:</strong></p>
+                <ul class="bullet-points">
+                    <li>Ebook Campaign: $9K waste at 1.03x ROAS (losing $873/month)</li>
+                    <li>Redirect to winners = +$9K at 2.27x = $20K revenue vs $9K</li>
+                    <li>Net Gain: +$11K revenue just from reallocation</li>
+                </ul>
+            </div>
+            <div class="warning-box">
+                <h4 style="color: #FFC107; margin-bottom: 10px;">Implementation Notes</h4>
+                <ul class="bullet-points">
+                    <li><strong>Gradual Scale:</strong> Increase Value Opt budget by 20% every 3 days to maintain performance</li>
+                    <li><strong>Monitor Learning:</strong> Watch for performance dips during budget shifts; pause if ROAS drops below 1.9x</li>
+                    <li><strong>Creative Refresh:</strong> Must add 15-20 new ads to Value Opt before scaling to avoid fatigue</li>
+                    <li><strong>Retargeting Cut:</strong> Reduce retargeting budget by 32% but refresh all creative to improve efficiency</li>
+                    <li><strong>Testing Budget:</strong> 5% reserved for new audience/creative tests to fuel future growth</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Expected Performance After Reallocation</h3>
+            <p><strong>Month 1:</strong> $96K spend → $172K revenue → 1.80x ROAS (from 1.65x)<br>
+            <strong>Revenue Gain:</strong> +$10K/month from same spend level<br>
+            <strong>Profit Gain:</strong> +$3.5K/month (35% margin)</p>
+        </div>
+    </div>
+
+    <!-- Slide 10: Channel Recommendations -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">10</div>
+        </div>
+        <div class="section-title">Email/SMS & CRO Opportunities</div>
+        
+        <div class="success-box">
+            <h4 style="color: #4CAF50; margin-bottom: 15px;">Email/SMS Lifecycle Marketing</h4>
+            <p><strong>Current State Assessment:</strong></p>
+            <ul class="bullet-points">
+                <li>From handover notes: Email list is part of retargeting audiences (indicates existing list)</li>
+                <li>Opportunity to reduce paid acquisition costs through better lifecycle marketing</li>
+                <li>LTV expansion through repeat purchases and membership renewals</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Recommended Actions:</strong></p>
+            <ul class="bullet-points">
+                <li><strong>Welcome Series:</strong> 5-email sequence for new Love Life Club members (nurture & upsell)</li>
+                <li><strong>Abandoned Cart Flow:</strong> Recover lost sales from DWR and CTC funnel drop-offs</li>
+                <li><strong>Re-engagement Campaign:</strong> Win back inactive members with special offers</li>
+                <li><strong>Post-Purchase Flow:</strong> Maximize LTV with complementary products (courses, coaching, events)</li>
+                <li><strong>SMS Integration:</strong> High-intent touchpoint for time-sensitive offers and webinar reminders</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Expected Impact:</strong> +15% revenue from existing customers, -10% CAC through better retention</p>
+        </div>
+
+        <div class="two-column">
+            <div class="warning-box">
+                <h4 style="color: #FFC107; margin-bottom: 10px;">Landing Page CRO Priorities</h4>
+                <p><strong>DWR Funnel Optimization:</strong></p>
+                <ul class="bullet-points">
+                    <li>Test headline variations emphasizing "commitment" themes</li>
+                    <li>Add social proof (testimonials, success stories)</li>
+                    <li>Optimize form length/fields for mobile</li>
+                    <li>Test urgency elements (limited spots, timer)</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>CTC Funnel Optimization:</strong></p>
+                <ul class="bullet-points">
+                    <li>Video testimonials above fold</li>
+                    <li>Clear value proposition hierarchy</li>
+                    <li>Mobile-first design improvements</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Target:</strong> +0.5% conversion rate lift = -7% CPA improvement</p>
+            </div>
+            <div class="warning-box">
+                <h4 style="color: #FFC107; margin-bottom: 10px;">Product & Offer Strategy</h4>
+                <p><strong>Ebook Issue Resolution:</strong></p>
+                <ul class="bullet-points">
+                    <li>Current: $18 ebook with $17.66 CPA = 1.03x ROAS</li>
+                    <li>Option 1: Remove from cold prospecting, use as retargeting-only lead magnet</li>
+                    <li>Option 2: Bundle with $97 course for $47 front-end offer</li>
+                    <li>Option 3: Make free + shipping to build email list</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>LTV Expansion:</strong></p>
+                <ul class="bullet-points">
+                    <li>Launch 90-day coaching program ($997-$1,997)</li>
+                    <li>VIP retreat upsells (capitalize on existing interest)</li>
+                    <li>Monthly membership tier increases</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Holistic Growth Strategy</h3>
+            <p><strong>Paid Media:</strong> 1.95x ROAS target through optimization + scaling<br>
+            <strong>Email/SMS:</strong> +15% revenue from lifecycle marketing<br>
+            <strong>CRO:</strong> +0.5% conversion rate improvement across funnels<br>
+            <strong>Product:</strong> +25% LTV through upsells and new offers</p>
+        </div>
+    </div>
+
+    <!-- Slide 11: Competitive Landscape -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">11</div>
+        </div>
+        <div class="section-title">Competitive Landscape & Market Position</div>
+        
+        <div class="warning-box">
+            <h4 style="color: #FFC107; margin-bottom: 15px;">Market Context: Relationship Coaching Niche</h4>
+            <p><strong>Competitive Dynamics:</strong></p>
+            <ul class="bullet-points">
+                <li><strong>Direct Competitors:</strong> Other relationship coaches (Tony Robbins, Esther Perel, John Gray) competing for same audience</li>
+                <li><strong>Meta Auction Pressure:</strong> Relationship/dating niche has high competition = elevated CPMs</li>
+                <li><strong>Matthew Hussey Brand Strength:</strong> Established authority provides advantage in interest targeting</li>
+                <li><strong>Content Saturation:</strong> Audience exposed to relationship advice content constantly - need strong differentiation</li>
+            </ul>
+        </div>
+
+        <div class="two-column">
+            <div class="success-box">
+                <h4 style="color: #4CAF50; margin-bottom: 10px;">Competitive Advantages</h4>
+                <ul class="bullet-points">
+                    <li><strong>Brand Recognition:</strong> Matthew Hussey name recognition allows for lower cold prospecting CPAs</li>
+                    <li><strong>Proven Funnels:</strong> DWR and CTC funnels already converting at profitable rates</li>
+                    <li><strong>Multi-Product Ecosystem:</strong> Ebook, courses, membership, retreats create multiple entry points</li>
+                    <li><strong>Content Library:</strong> Existing content provides strong retargeting foundation</li>
+                    <li><strong>Email Asset:</strong> Built-in warm audience reduces dependency on cold traffic</li>
+                </ul>
+            </div>
+            <div class="alert-box">
+                <h4 style="color: #F44336; margin-bottom: 10px;">Competitive Threats</h4>
+                <ul class="bullet-points">
+                    <li><strong>Rising CPMs:</strong> Relationship niche CPMs up 15-20% YoY due to increased competition</li>
+                    <li><strong>Audience Fatigue:</strong> Target audience oversaturated with relationship advice content</li>
+                    <li><strong>Platform Risk:</strong> Over-dependence on Meta (no diversification to Google, YouTube, TikTok)</li>
+                    <li><strong>Attribution Challenges:</strong> Multi-touch buyer journey makes performance measurement difficult</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Strategic Positioning Recommendations</h3>
+            <p><strong>Differentiation Focus:</strong> Lean into "commitment" and "higher standards" messaging (proven winners)<br>
+            <strong>Channel Diversification:</strong> Test YouTube (video-first), TikTok (short-form), Google Search (intent-based)<br>
+            <strong>Audience Segmentation:</strong> Focus on MH interest audiences + high-intent LALs vs broad targeting<br>
+            <strong>Creative Innovation:</strong> Invest in high-production Reels content to stand out in crowded feed</p>
+        </div>
+    </div>
+
+    <!-- Slide 12: Action Plan & Next Steps -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">12</div>
+        </div>
+        <div class="section-title">Immediate Action Plan: Week 1 Priorities</div>
+        
+        <div class="alert-box">
+            <h4 style="color: #F44336; margin-bottom: 15px;">🚨 IMMEDIATE ACTIONS (Day 1)</h4>
+            <ul class="bullet-points">
+                <li><strong>Action 1:</strong> Pause Advantage+ Ebook Campaign (1.03x ROAS - losing money)</li>
+                <li><strong>Action 2:</strong> Pause MH Retreat/LLR Retargeting Campaign (0.46x ROAS)</li>
+                <li><strong>Action 3:</strong> Begin gradual budget shift: +$3K daily to Value Optimization ASC</li>
+                <li><strong>Expected Immediate Impact:</strong> Stop $9K monthly waste, redirect to proven 2.27x ROAS winner</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4 style="color: #4CAF50; margin-bottom: 15px;">✅ WEEK 1 PRIORITIES (Days 1-7)</h4>
+            <ul class="bullet-points">
+                <li><strong>Creative Refresh:</strong> Launch 8 new retargeting ad variations (combat fatigue, target $80 CPA)</li>
+                <li><strong>Geo Optimization:</strong> Exclude bottom 10 Tier 2 countries by ROAS from worldwide campaign</li>
+                <li><strong>Tracking Audit:</strong> Verify Hyros UTM implementation across all active ads</li>
+                <li><strong>Reporting Setup:</strong> Build weekly dashboard for ROAS, CPA, spend by campaign</li>
+                <li><strong>Creative Production:</strong> Brief designer/video editor on 15 new ads for Week 2 launch</li>
+            </ul>
+        </div>
+
+        <div class="two-column">
+            <div class="warning-box">
+                <h4 style="color: #FFC107; margin-bottom: 10px;">Week 2-3 Actions</h4>
+                <ul class="bullet-points">
+                    <li>Launch 15 new cold prospecting ads</li>
+                    <li>Consolidate ASC campaigns (merge Main into Value Opt)</li>
+                    <li>Segment retargeting audiences (7/14/30-day)</li>
+                    <li>Implement automated pause rules</li>
+                    <li>Begin landing page A/B tests</li>
+                </ul>
+            </div>
+            <div class="warning-box">
+                <h4 style="color: #FFC107; margin-bottom: 10px;">Week 4 Actions</h4>
+                <ul class="bullet-points">
+                    <li>Launch CBO campaign for top 10 winners</li>
+                    <li>Implement DCT creative testing</li>
+                    <li>Review Month 1 performance vs targets</li>
+                    <li>Plan Month 2 scaling strategy</li>
+                    <li>Begin email/SMS flow buildout</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Success Metrics</th>
+                    <th>Week 1 Target</th>
+                    <th>Week 2 Target</th>
+                    <th>Week 4 Target</th>
+                    <th>Month 1 Target</th>
+                </tr>
+                <tr>
+                    <td><strong>Blended ROAS</strong></td>
+                    <td>1.72x</td>
+                    <td>1.75x</td>
+                    <td>1.80x</td>
+                    <td style="color: #4CAF50;">1.80x</td>
+                </tr>
+                <tr>
+                    <td><strong>Average CPA</strong></td>
+                    <td>$66</td>
+                    <td>$64</td>
+                    <td>$62</td>
+                    <td style="color: #4CAF50;">$62</td>
+                </tr>
+                <tr>
+                    <td><strong>Weekly Spend</strong></td>
+                    <td>$22K</td>
+                    <td>$23K</td>
+                    <td>$24K</td>
+                    <td>$96K (monthly)</td>
+                </tr>
+                <tr>
+                    <td><strong>Weekly Purchases</strong></td>
+                    <td>333</td>
+                    <td>359</td>
+                    <td>387</td>
+                    <td>1,548 (monthly)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Critical Success Factors</h3>
+            <p><strong>1. Speed of Execution:</strong> Day 1 pauses prevent further waste<br>
+            <strong>2. Creative Pipeline:</strong> Must maintain 2-3 new ads/week to prevent fatigue<br>
+            <strong>3. Data Discipline:</strong> Trust Hyros attribution over Meta reporting<br>
+            <strong>4. Gradual Scaling:</strong> 20% budget increases every 3 days max to maintain performance</p>
+        </div>
+    </div>
+
+    <!-- Slide 13: Final Summary -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">13</div>
+        </div>
+        <div class="main-title" style="font-size: 2.8em;">Executive Summary</div>
+        <div class="subtitle">90-Day Growth Strategy Recap</div>
+        
+        <div class="highlight-box">
+            <h3>The Opportunity: $42K Monthly Revenue Lift</h3>
+            <p>Current: $162K/month @ 1.65x ROAS | Target: $205K/month @ 1.95x ROAS</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="border-color: #4CAF50;">
+                <span class="stat-number" style="color: #4CAF50;">+18%</span>
+                <div class="stat-label">ROAS Improvement<br>(1.65x → 1.95x)</div>
+            </div>
+            <div class="stat-card" style="border-color: #2196F3;">
+                <span class="stat-number" style="color: #2196F3;">-19%</span>
+                <div class="stat-label">CPA Reduction<br>($68 → $55)</div>
+            </div>
+            <div class="stat-card" style="border-color: #FF9800;">
+                <span class="stat-number" style="color: #FF9800;">+26%</span>
+                <div class="stat-label">Revenue Growth<br>($162K → $205K)</div>
+            </div>
+            <div class="stat-card" style="border-color: #9C27B0;">
+                <span class="stat-number" style="color: #9C27B0;">+32%</span>
+                <div class="stat-label">Purchase Volume<br>(1,440 → 1,909)</div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="success-box">
+                    <h4 style="color: #4CAF50; margin-bottom: 10px;">Key Wins to Leverage</h4>
+                    <ul class="bullet-points">
+                        <li>Value Optimization ASC at 2.27x ROAS is proven winner</li>
+                        <li>Top 5 ads achieving 3.6x+ ROAS show creative potential</li>
+                        <li>MH interest audiences consistently outperform broad</li>
+                        <li>Reels format showing 9.8% CTR vs 1.66% average</li>
+                        <li>Strong AOV of $112.86 provides room for higher CAC</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="alert-box">
+                    <h4 style="color: #F44336; margin-bottom: 10px;">Critical Fixes Required</h4>
+                    <ul class="bullet-points">
+                        <li>Pause unprofitable Ebook campaign (1.03x ROAS)</li>
+                        <li>Reallocate 50% budget to Value Optimization winner</li>
+                        <li>Refresh retargeting creative to reduce $100.77 CPA</li>
+                        <li>Consolidate competing ASC campaigns</li>
+                        <li>Add 15-20 new ads monthly for creative diversity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>90-Day Roadmap</th>
+                    <th>Month 1: Foundation</th>
+                    <th>Month 2: Scale</th>
+                    <th>Month 3: Optimize</th>
+                </tr>
+                <tr>
+                    <td><strong>ROAS Target</strong></td>
+                    <td>1.80x</td>
+                    <td>1.90x</td>
+                    <td style="color: #4CAF50;">1.95x</td>
+                </tr>
+                <tr>
+                    <td><strong>CPA Target</strong></td>
+                    <td>$62</td>
+                    <td>$58</td>
+                    <td style="color: #4CAF50;">$55</td>
+                </tr>
+                <tr>
+                    <td><strong>Revenue Target</strong></td>
+                    <td>$173K</td>
+                    <td>$200K</td>
+                    <td style="color: #4CAF50;">$205K</td>
+                </tr>
+                <tr>
+                    <td><strong>Key Actions</strong></td>
+                    <td>Pause losers, reallocate budget, refresh creative</td>
+                    <td>Scale winners, launch LALs, expand creative</td>
+                    <td>Peak performance, new channels, CRO</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Investment Required</h3>
+            <p><strong>Time Investment:</strong> 10-15 hours/week for optimization + reporting<br>
+            <strong>Creative Investment:</strong> 15-20 new ads/month (~$3K-5K production)<br>
+            <strong>Tool Investment:</strong> Hyros tracking verified, CRO tools, reporting dashboard<br>
+            <strong>Expected ROI:</strong> +$42K monthly revenue for ~$15K total investment = 2.8x ROI on optimization effort</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <div style="font-size: 1.4em; margin-bottom: 15px;">
+                <strong>RECOMMENDATION: IMPLEMENT IMMEDIATELY</strong>
+            </div>
+            <div style="font-size: 1.1em; opacity: 0.9;">
+                Day 1 actions prevent $9K monthly waste | 90-day plan unlocks $42K monthly revenue growth<br>
+                Strong foundation with clear path to 1.95x ROAS and market-leading efficiency
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
